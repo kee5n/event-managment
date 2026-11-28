@@ -8,7 +8,6 @@ import {
 } from "drizzle-orm/pg-core";
 import { timestamps } from "../columns.helpers.js";
 import { user } from "./auth.js";
-import { time } from "node:console";
 
 export const statusEnum = pgEnum("event_status", [
     "draft",
@@ -17,7 +16,7 @@ export const statusEnum = pgEnum("event_status", [
     "completed",
 ]);
 
-export const eventSchema = pgTable("event", {
+export const eventSchema = pgTable("events", {
     id: uuid().defaultRandom().primaryKey(),
     title: varchar({ length: 255 }).notNull(),
     description: text().notNull(),
@@ -34,7 +33,7 @@ export const eventSchema = pgTable("event", {
     organizerId: uuid()
         .references(() => user.id, { onDelete: "restrict" })
         .notNull(),
-    ...timestamp,
+    ...timestamps,
 });
 
 export type Event = typeof eventSchema.$inferSelect;
