@@ -1,6 +1,6 @@
 import type { ErrorRequestHandler } from "express";
 import z from "zod";
-import { HttpError } from "../error/http.error.js";
+import { HttpError } from "../errors/http.errors.js";
 import { StatusCode } from "./status-codes.js";
 
 export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {

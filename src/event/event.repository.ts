@@ -5,7 +5,7 @@ import {
     type Event,
     eventSchema,
 } from "../db/schema/event.schema.js";
-import { UnexpectedError } from "../shared/error/unexpected.error.js";
+import { UnexpectedError } from "../shared/errors/unexpected.errors.js";
 
 export class EventRepository {
     constructor(private readonly db: Database) {}

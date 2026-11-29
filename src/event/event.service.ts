@@ -1,6 +1,6 @@
 import type { AuthUser } from "../auth/express.js";
 import type { Event } from "../db/schema/event.schema.js";
-import { ForbiddenError, NotFoundError } from "../shared/error/http.error.js";
+import { ForbiddenError, NotFoundError } from "../shared/errors/http.errors.js";
 import type { CreateEventDto } from "./dto/create-event.dto.js";
 import type { EventRepository } from "./event.repository.js";
 
