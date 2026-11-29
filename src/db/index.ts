@@ -10,3 +10,5 @@ export const db = drizzle({
     client: pool,
     casing: "snake_case",
 });
+
+export type Database = typeof db;
