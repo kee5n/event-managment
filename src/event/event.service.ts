@@ -1,6 +1,6 @@
 import type { AuthUser } from "../auth/express.js";
 import type { Event } from "../db/schema/event.schema.js";
-import { ForbiddenError, NotFoundError } from "../shared/errors/http.errors.js";
+import { ConflictError, ForbiddenError, NotFoundError } from "../shared/errors/http.errors.js";
 import type { CreateEventDto } from "./dto/create-event.dto.js";
 import type { EventRepository } from "./event.repository.js";
 
@@ -37,5 +37,26 @@ export class EventService {
 
     async create(event: CreateEventDto, organizerId: string): Promise<Event> {
         return this.repository.create({ ...event, organizerId });
+    }
+
+    async update(id: string, event:CreateEventDto, user: AuthUser): Promise<Event> {
+        await this.findOwnedById(id, user);
+        const updated = await this.repository.update(id, {...event, imageUrl: event.imageUrl ?? null});
+
+        if (!updated) {
+            throw new NotFoundError("Üritust ei leitud");
+        }
+
+        return updated;
+    }
+
+    async delete(id: string, user:AuthUser): Promise<void> {
+        const event = await this.findOwnedById(id, user);
+
+        if (event.status !== "draft") {
+            throw new ConflictError("Kustutada saab ainult mustandi");
+        }
+
+        await this.repository.delete(id);
     }
 }
