@@ -3,6 +3,7 @@ import type { Event } from "../db/schema/event.schema.js";
 import { ConflictError, ForbiddenError, NotFoundError } from "../shared/errors/http.errors.js";
 import type { CreateEventDto } from "./dto/create-event.dto.js";
 import type { EventRepository } from "./event.repository.js";
+import type { EventStatusEnum } from "../db/schema/event.schema.js";
 
 export class EventService {
     constructor(private readonly repository: EventRepository) {}
@@ -58,5 +59,34 @@ export class EventService {
         }
 
         await this.repository.delete(id);
+    }
+
+    async publish(id: string, user: AuthUser): Promise<Event> {
+        return this.changeStatus(id, user, "draft", "published");
+    }
+
+    async cancel(id: string, user: AuthUser): Promise<Event> {
+        return this.changeStatus(id, user, "published", "cancelled");
+    }
+
+    private async changeStatus(
+        id: string,
+        user: AuthUser,
+        from: EventStatusEnum,
+        to: EventStatusEnum,
+    ): Promise<Event> {
+        const event = await this.findOwnedById(id, user);
+
+        if (event.status !== from) {
+            throw new ConflictError(`Üritust olekus "${event.status}" ei saa muuta olekusse "${to}"`);
+        }
+
+        const updated = await this.repository.update(id, {status: to});
+
+        if (!updated) {
+            throw new NotFoundError("Üritust ei leitud");
+        }
+
+        return updated;
     }
 }
