@@ -15,6 +15,13 @@
       "when": 1795802230437,
       "tag": "20261127175710_create_events_tabel",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796129948164,
+      "tag": "20261201125908_bitter_synch",
+      "breakpoints": true
     }
   ]
 }
