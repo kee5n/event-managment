@@ -89,4 +89,18 @@ export class EventService {
 
         return updated;
     }
+
+    async findAllPublished(): Promise<Event[]> {
+        return this.repository.findAllPublished();
+    }
+
+    async findPublishedById(id: string): Promise<Event> {
+        const event = await this.findById(id);
+
+        if (event.status !== "published") {
+            throw new NotFoundError("Üritust ei leitud");
+        }
+
+        return event;
+    }
 }

@@ -54,4 +54,12 @@ export class EventRepository {
     async delete(id: string): Promise<void> {
         await this.db.delete(eventSchema).where(eq(eventSchema.id, id));
     }
+
+    async findAllPublished(): Promise<Event[]> {
+        return this.db
+            .select()
+            .from(eventSchema)
+            .where(eq(eventSchema.status, "published"))
+            .orderBy(asc(eventSchema.startsAt), asc(eventSchema.id));
+    }
 }
