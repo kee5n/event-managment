@@ -22,7 +22,7 @@ export const requireRole =
     (req, res, next) => {
         const role = req.user?.role;
 
-        if (role === "admin" || (role && role.includes(role))) {
+        if (role === "admin" || (role && roles.includes(role))) {
             next();
             return;
         }
