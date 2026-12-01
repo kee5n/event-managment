@@ -9,6 +9,11 @@ const eventRepository = new EventRepository(db);
 const eventService = new EventService(eventRepository);
 const eventController = new EventController(eventService);
 
+export const publicEventRouter = Router()
+
+publicEventRouter.get("/", eventController.findAllPublished);
+publicEventRouter.get("/:id", eventController.findPublishedById);
+
 export const eventRouter = Router();
 
 eventRouter.use(requireAuth, requireRole("organizer"));

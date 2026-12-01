@@ -4,6 +4,7 @@ import { StatusCode } from "../shared/http/status-codes.js";
 import { createEventDto } from "./dto/create-event.dto.js";
 import { toEventResponse } from "./dto/event-response.dto.js";
 import type { EventService } from "./event.service.js";
+import { toPublicEventResponse } from "./dto/public-event-response.dto.js";
 
 export const eventIdParams = z.object({id: z.uuid()});
 
@@ -37,17 +38,28 @@ export class EventController {
         const {id} = eventIdParams.parse(req.params);
         await this.service.delete(id, req.user!)
         res.status(StatusCode.NO_CONTENT).end();
-    }
+    };
 
     publish: RequestHandler = async (req, res) => {
         const {id} = eventIdParams.parse(req.params);
         const event = await this.service.cancel(id, req.user!);
         res.json(toEventResponse(event));
-    }
+    };
 
     cancel: RequestHandler = async (req, res) => {
         const {id} = eventIdParams.parse(req.params);
         const event = await this.service.cancel(id, req.user!);
         res.json(toEventResponse(event));
-    }
+    };
+
+    findAllPublished: RequestHandler = async (req, res) => {
+        const event = await this.service.findAllPublished();
+        res.json(event.map(toPublicEventResponse));
+    };
+
+    findPublishedById: RequestHandler = async (req, res) => {
+        const {id} = eventIdParams.parse(req.params);
+        const event = await this.service.findPublishedById(id);
+        res.json(toPublicEventResponse(event));
+    };
 }
